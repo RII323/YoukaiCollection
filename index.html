@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <link rel="icon" type="image/png" href="icon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>妖怪ウォッチ ともだちシール図鑑</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📕ともだちシール図鑑📕</h1>
+    <p>にふぉるめーしょん 妖怪ウォッチ</p>
+  </header>
+
+  <main>
+    <section class="summary">
+      <h2>コレクション状況</h2>
+      <p id="collection-count">0 / 34 種 所持</p>
+      <p id="collection-percent">達成率 0%</p>
+    </section>
+
+
+<nav class="category-tabs">
+  <button class="category-btn active" data-category="all">
+    ▦ 全て
+  </button>
+  <button class="category-btn" data-category="owned">
+    ✓ 所持済み
+  </button>
+  <button class="category-btn" data-category="unowned">
+    ○ 未所持
+  </button>
+</nav>
+
+    <section class="controls">
+      <input id="search" type="search" placeholder="妖怪の名前で検索">
+      <select id="rarity-filter">
+        <option value="all">すべてのレアリティ</option>
+        <option value="N">N</option>
+        <option value="R">R</option>
+        <option value="SR">SR</option>
+        <option value="UR">UR</option>
+        <option value="LR">LR</option>
+        <option value="SEC">SEC</option>
+        <option value="5th">5thレア</option>
+      </select>
+    </section>
+
+    <section id="sticker-list" class="sticker-list"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
