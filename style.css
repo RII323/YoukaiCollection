@@ -318,3 +318,6 @@ main {
   font-weight: normal;
   margin-left: 3px;
 }
+[hidden] {
+  display: none !important;
+}

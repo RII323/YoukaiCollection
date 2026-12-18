@@ -2,22 +2,43 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<!-- 通常ブラウザ用 -->
-<link rel="icon" type="image/png" href="./icon.png">
-
-<!-- iPhoneホーム画面用 -->
-<link
- <link
-  rel="apple-touch-icon"
-  sizes="180x180"
-  href="./icon_iPhone_new.png">
-<meta name="apple-mobile-web-app-title" content="ともだちシール図鑑">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon_iPhone_new.png">
+  <meta name="apple-mobile-web-app-title" content="ともだちシール図鑑">
+
   <title>妖怪ウォッチ ともだちシール図鑑</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+  <!-- コレクションID画面 -->
+  <section id="login-area">
+    <h2>ともだちシール図鑑</h2>
+    <p>コレクションを共有・同期</p>
+
+    <p>初めて使う場合</p>
+    <button id="create-collection-button">新しいコレクションを作る</button>
+
+    <hr>
+
+    <p>別の端末から使う場合</p>
+    <input
+      id="collection-id-input"
+      type="text"
+      placeholder="コレクションIDを入力">
+
+    <button id="join-collection-button">コレクションを読み込む</button>
+
+    <p id="login-message"></p>
+  </section>
+
+  <!-- 図鑑本体 -->
   <header>
     <h1>📕ともだちシール図鑑📕</h1>
     <p>にふぉるめーしょん 妖怪ウォッチ</p>
@@ -28,23 +49,20 @@
       <h2>コレクション状況</h2>
       <p id="collection-count">0 / 34 種 所持</p>
       <p id="collection-percent">達成率 0%</p>
+      <p id="current-collection-id"></p>
+      <button id="copy-collection-id-button">IDをコピー</button>
+      <button id="change-collection-button">別のコレクションに切り替え</button>
     </section>
 
-
-<nav class="category-tabs">
-  <button class="category-btn active" data-category="all">
-    ▦ 全て
-  </button>
-  <button class="category-btn" data-category="owned">
-    ✓ 所持済み
-  </button>
-  <button class="category-btn" data-category="unowned">
-    ○ 未所持
-  </button>
-</nav>
+    <nav class="category-tabs">
+      <button class="category-btn active" data-category="all">▦ 全て</button>
+      <button class="category-btn" data-category="owned">✓ 所持済み</button>
+      <button class="category-btn" data-category="unowned">○ 未所持</button>
+    </nav>
 
     <section class="controls">
       <input id="search" type="search" placeholder="妖怪の名前で検索">
+
       <select id="rarity-filter">
         <option value="all">すべてのレアリティ</option>
         <option value="N">N</option>
